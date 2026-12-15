@@ -53,25 +53,26 @@ assert_page_contains 'SHA256SUMS'
 assert_page_contains 'before replacing anything'
 assert_page_contains 'x86-64 · ARM64 · ARMv6/ARMv7 hard-float · LoongArch64 · s390x · RISC-V 64 · POWER64LE'
 
-# The GitHub Action installer: its entry point, the one file it writes, and the
-# stacks it claims to detect all have to match action.sh.
-assert_page_contains 'curl -fsSL https://install.atomdrift.org/action.sh | sh'
-assert_page_contains '.github/workflows/supply-chain.yml'
-assert_page_contains 'https://github.com/atomdrift-project/isomer-action'
-assert_page_contains 'Node · Rust · Go · Python'
-for option in --source-only --dry-run --force; do
-	assert_page_contains "<dt>$option</dt>"
-done
-
-# isomer, hood, and the action are early builds. The page has to say so beside
+# isomer is an early build, and hood is in beta. The page has to say so beside
 # the command, not leave a reader to find out from a README.
-for early in isomer hood isomer-action; do
-	awk -v tool="data-installer=\"$early\"" '
-		index($0, tool) { found = 1 }
-		found && /class="badge">experimental</ { ok = 1; exit }
-		found && /<\/article>/ { exit }
-		END { exit(ok ? 0 : 1) }
-	' "$PAGE" || fail "installer page no longer labels $early as experimental"
+awk '
+	index($0, "data-installer=\"isomer\"") { found = 1 }
+	found && /class="badge">experimental</ { ok = 1; exit }
+	found && /<\/article>/ { exit }
+	END { exit(ok ? 0 : 1) }
+' "$PAGE" || fail "installer page no longer labels isomer as experimental"
+
+awk '
+	index($0, "data-installer=\"hood\"") { found = 1 }
+	found && /class="badge">beta</ { ok = 1; exit }
+	found && /<\/article>/ { exit }
+	END { exit(ok ? 0 : 1) }
+' "$PAGE" || fail "installer page no longer labels hood as beta"
+
+for hidden in isomer-action action.sh; do
+	if grep -F "$hidden" "$PAGE" >/dev/null; then
+		fail "installer page still exposes $hidden"
+	fi
 done
 
 if grep -F 'Linux binaries:' "$PAGE" >/dev/null; then

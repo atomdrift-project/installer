@@ -196,6 +196,8 @@ jobs:
             bin: atomscan
           - product: cleave
             bin: cleave
+          - product: hood
+            bin: hood
     env:
       PRODUCT: ${{ matrix.product }}
       BIN: ${{ matrix.bin }}
@@ -248,7 +250,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        product: [scan, cleave]
+        product: [scan, cleave, hood]
     env:
       PRODUCT: ${{ matrix.product }}
     steps:

@@ -10,7 +10,7 @@
 
 PRODUCTS := scan cleave isomer hood
 # Tools with a PowerShell installer; each needs WINDOWS_TARGETS in its config.
-WINDOWS_PRODUCTS := scan cleave
+WINDOWS_PRODUCTS := scan cleave hood
 SH_INSTALLERS := $(addsuffix .sh,$(PRODUCTS))
 INSTALLERS := $(SH_INSTALLERS) $(addsuffix .ps1,$(WINDOWS_PRODUCTS))
 SHELLS := sh dash ksh bash zsh

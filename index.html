@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#d0ff00">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Install Atomdrift">
-  <meta property="og:description" content="Local malware and supply-chain analysis, on your machine and on your pull requests. No cloud scanner, API key, GPU, or sample upload required.">
+  <meta property="og:description" content="Local malware and supply-chain analysis, on your machine. No cloud scanner, API key, GPU, or sample upload required.">
   <title>Install Atomdrift</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>%E2%9A%9B</text></svg>">
   <style>
@@ -209,10 +209,6 @@
     .facts dd { color: var(--graphite); font-size: 13px; line-height: 1.55; }
     .facts code { font: 12px var(--mono); overflow-wrap: anywhere; }
 
-    .options { display: grid; gap: 5px 16px; grid-template-columns: max-content 1fr; margin-top: 10px; }
-    .options dt { color: var(--carbon); font: 12px/1.55 var(--mono); white-space: nowrap; }
-    .options dd { color: var(--graphite); font-size: 13px; }
-
     .fine-print { color: var(--slate); font-size: 13px; margin-top: 14px; }
     .fine-print a { color: var(--iron); }
 
@@ -234,8 +230,6 @@
       .command-row { align-items: stretch; flex-direction: column; }
       .command-row code { display: block; font-size: 11px; overflow: visible; overflow-wrap: anywhere; white-space: normal; width: 100%; }
       .copy-button { align-self: end; }
-      .options { grid-template-columns: 1fr; }
-      .options dd { margin-bottom: 6px; }
     }
 
     @media (max-width: 440px) {
@@ -339,37 +333,22 @@
           <div class="card-head">
             <h3>hood</h3>
             <span class="card-binary">hood</span>
-            <span class="badge">experimental</span>
+            <span class="badge">beta</span>
           </div>
-          <p class="card-description">A local check on what your package managers download. Shims <code>npm</code>, <code>pip</code>, <code>go</code>, <code>curl</code>, and friends, and classifies each artifact before it lands.</p>
+          <p class="card-description">A local supply-chain firewall. Shims <code>npm</code>, <code>pip</code>, <code>go</code>, <code>curl</code>, and 27 more tools, inspecting every download before it runs.</p>
           <div class="terminal">
             <div class="command-row">
               <code><span class="command-prefix">curl -fsSL </span><span class="command-target">https://install.atomdrift.org/hood.sh | sh</span></code>
-              <button class="copy-button" type="button" data-copy="curl -fsSL https://install.atomdrift.org/hood.sh | sh" aria-label="Copy the hood install command">copy</button>
+              <button class="copy-button" type="button" data-copy="curl -fsSL https://install.atomdrift.org/hood.sh | sh" aria-label="Copy the hood install command for macOS, Linux, and Unix">copy</button>
             </div>
           </div>
-          <p class="card-meta">Pre-release: builds from source · then run <code>hood install</code> · <a href="https://github.com/atomdrift-project/hood">source</a></p>
-        </article>
-
-        <article class="installer-card" data-installer="isomer-action">
-          <div class="card-head">
-            <h3>GitHub Actions</h3>
-            <span class="card-binary">isomer-action</span>
-            <span class="badge">experimental</span>
-          </div>
-          <p class="card-description">Runs isomer on every pull request, on your own runner. Run this inside a checkout of the repository you want to protect: it writes one workflow file and never touches git.</p>
-          <div class="terminal">
+          <div class="terminal terminal-windows">
             <div class="command-row">
-              <code><span class="command-prefix">curl -fsSL </span><span class="command-target">https://install.atomdrift.org/action.sh | sh</span></code>
-              <button class="copy-button" type="button" data-copy="curl -fsSL https://install.atomdrift.org/action.sh | sh" aria-label="Copy the isomer action install command">copy</button>
+              <code><span class="command-prefix">irm </span><span class="command-target">https://install.atomdrift.org/hood.ps1 | iex</span></code>
+              <button class="copy-button" type="button" data-copy="irm https://install.atomdrift.org/hood.ps1 | iex" aria-label="Copy the hood install command for Windows PowerShell">copy</button>
             </div>
           </div>
-          <dl class="options">
-            <dt>--source-only</dt><dd>Audit the source only; skip the build-output comparison.</dd>
-            <dt>--dry-run</dt><dd>Print the workflow instead of writing it.</dd>
-            <dt>--force</dt><dd>Replace an existing workflow that differs.</dd>
-          </dl>
-          <p class="card-meta">Writes <code>.github/workflows/supply-chain.yml</code>, and nothing else · Node · Rust · Go · Python builds are compared · <a href="https://github.com/atomdrift-project/isomer-action">action</a></p>
+          <p class="card-meta">Then run <code>hood install</code> · <a href="https://github.com/atomdrift-project/hood/releases/latest">releases</a> · <a href="https://atomdrift.org/hood/">docs</a></p>
         </article>
       </div>
     </section>
@@ -390,10 +369,10 @@
         </div>
         <div>
           <dt>Runs almost anywhere</dt>
-          <dd>macOS · Linux · BSD · Solaris / illumos · Android, and Windows for Scan and cleave.<br>x86-64 · ARM64 · ARMv6/ARMv7 hard-float · LoongArch64 · s390x · RISC-V 64 · POWER64LE</dd>
+          <dd>macOS · Linux · BSD · Solaris / illumos · Android, and Windows for Scan, cleave, and hood.<br>x86-64 · ARM64 · ARMv6/ARMv7 hard-float · LoongArch64 · s390x · RISC-V 64 · POWER64LE</dd>
         </div>
       </dl>
-      <p class="fine-print">Read before you pipe: <a href="https://github.com/atomdrift-project/installer/blob/main/scan.sh">scan.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/cleave.sh">cleave.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/isomer.sh">isomer.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/hood.sh">hood.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/scan.ps1">scan.ps1</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/cleave.ps1">cleave.ps1</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/action.sh">action.sh</a>. Every installer takes <code>--help</code>, <code>--dir</code>, <code>--version</code>, and <code>--method</code>; re-running one is a no-op when it is already current.</p>
+      <p class="fine-print">Read before you pipe: <a href="https://github.com/atomdrift-project/installer/blob/main/scan.sh">scan.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/cleave.sh">cleave.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/isomer.sh">isomer.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/hood.sh">hood.sh</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/scan.ps1">scan.ps1</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/cleave.ps1">cleave.ps1</a> · <a href="https://github.com/atomdrift-project/installer/blob/main/hood.ps1">hood.ps1</a>. Every installer takes <code>--help</code>, <code>--dir</code>, <code>--version</code>, and <code>--method</code>; re-running one is a no-op when it is already current.</p>
     </section>
   </main>
 

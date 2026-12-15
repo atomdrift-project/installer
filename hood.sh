@@ -40,7 +40,7 @@ FORMULA_DEPS=""
 
 DISPLAY="Atomdrift Hood"
 READY="Ready to install shims"
-FOOTER="Add shims with: hood install — then restart your shell."
+FOOTER="Add shims with: hood install - then restart your shell."
 
 # Closing "Try it" lines, as "label:arguments" — see summary().
 EXAMPLES="shims:install
@@ -49,7 +49,7 @@ explore:--help"
 
 # Branch a source build may fall back to before the first release exists, empty
 # once there is one to resolve. See install_source.
-UNRELEASED_REF="main"
+UNRELEASED_REF=""
 
 # Targets published by .github/workflows/release.yml. Anything else takes the
 # source path.
@@ -58,8 +58,6 @@ x86_64-unknown-linux-gnu
 aarch64-unknown-linux-gnu
 x86_64-unknown-linux-musl
 aarch64-unknown-linux-musl
-arm-unknown-linux-musleabihf
-armv7-unknown-linux-musleabihf
 loongarch64-unknown-linux-musl
 s390x-unknown-linux-gnu
 riscv64gc-unknown-linux-gnu
@@ -67,10 +65,7 @@ powerpc64le-unknown-linux-gnu
 aarch64-apple-darwin
 x86_64-apple-darwin
 x86_64-unknown-freebsd
-x86_64-unknown-openbsd
-x86_64-unknown-netbsd
 x86_64-unknown-illumos
-x86_64-pc-solaris
 "
 
 # Settings, overridable by flag or environment.
@@ -378,8 +373,8 @@ detect_platform() {
 		dp_desc="$dp_uname_o $(uname -r 2>/dev/null || :)"
 		;;
 	CYGWIN* | MINGW* | MSYS* | Windows_NT)
-		die "hood has no Windows installer yet
-   Use Windows Subsystem for Linux, or build from source with cargo."
+		die "on Windows, use PowerShell instead:
+   irm https://install.atomdrift.org/hood.ps1 | iex"
 		;;
 	*)
 		SELF="$dp_arch-unknown-$(printf '%s' "$HOST_OS" | tr '[:upper:]' '[:lower:]')"
